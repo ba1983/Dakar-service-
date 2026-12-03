@@ -22,17 +22,21 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Build application
         run: bun run build
-      - name: Check required Cloudflare token
+      - name: Check required deployment credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: test -n "$CLOUDFLARE_API_TOKEN"
+          DAKAR_ADMIN_PASSWORD: ${{ secrets.DAKAR_ADMIN_PASSWORD }}
+          DAKAR_ADMIN_SESSION_SECRET: ${{ secrets.DAKAR_ADMIN_SESSION_SECRET }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Missing CLOUDFLARE_API_TOKEN'; exit 1; }
+          test -n "$DAKAR_ADMIN_PASSWORD" || { echo 'Missing DAKAR_ADMIN_PASSWORD'; exit 1; }
+          test -n "$DAKAR_ADMIN_SESSION_SECRET" || { echo 'Missing DAKAR_ADMIN_SESSION_SECRET'; exit 1; }
       - name: Deploy to Cloudflare Workers (workers.dev only)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 5255fd31b606ab251c18980202c5ae0d
         run: npx --yes wrangler@4 deploy --config wrangler.production.jsonc
       - name: Configure application secrets
-        if: ${{ secrets.DAKAR_ADMIN_PASSWORD != '' && secrets.DAKAR_ADMIN_SESSION_SECRET != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 5255fd31b606ab251c18980202c5ae0d
