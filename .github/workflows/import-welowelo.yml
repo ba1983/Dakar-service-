@@ -9,14 +9,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Download and extract verified source archive
+      - name: Download and extract verified application archive
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 "https://d2ol7oe51mr4n9.cloudfront.net/user_3KAGsjlvFF2wWTICF20KSOyrl29/389df0fe-234d-4a60-9562-e59365983be7.zip" -o /tmp/welowelo-source.zip
+          curl --fail --location --retry 3 "https://d2ol7oe51mr4n9.cloudfront.net/user_3KAGsjlvFF2wWTICF20KSOyrl29/62feed6b-81cb-4c73-91d2-0be63b9d8d2f.zip" -o /tmp/welowelo-app-source.zip
           mkdir -p /tmp/welowelo-import
-          unzip -q /tmp/welowelo-source.zip -d /tmp/welowelo-import
-          test -f /tmp/welowelo-import/welowelo/app/package.json
-          cp -a /tmp/welowelo-import/welowelo/. .
+          unzip -q /tmp/welowelo-app-source.zip -d /tmp/welowelo-import
+          test -f /tmp/welowelo-import/app/package.json
+          cp -a /tmp/welowelo-import/app/. app/
           test -f app/package.json
           test -f app/app.manifest.json
           test -d app/migrations
@@ -26,6 +26,6 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add app/
           git commit -m "Import complete WELOWELO application source"
           git push origin HEAD:main
