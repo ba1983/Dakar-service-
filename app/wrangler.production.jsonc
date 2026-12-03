@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "welowelo",
+  "main": "./dist/server/server.js",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "welowelo-db",
+      "database_id": "f9076d6b-51bf-4ebd-8d67-82b737b2f7bf"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STORAGE",
+      "bucket_name": "welowelo-assets"
+    }
+  ],
+  "vars": {
+    "HF_ENV": "prod",
+    "APP_SLUG": "welowelo"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

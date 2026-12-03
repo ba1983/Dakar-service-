@@ -1,0 +1,47 @@
+name: WELOWELO Cloudflare deployment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-deploy
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.5
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build application
+        run: bun run build
+      - name: Check required Cloudflare token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: test -n "$CLOUDFLARE_API_TOKEN"
+      - name: Deploy to Cloudflare Workers (workers.dev only)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5255fd31b606ab251c18980202c5ae0d
+        run: npx --yes wrangler@4 deploy --config wrangler.production.jsonc
+      - name: Configure application secrets
+        if: ${{ secrets.DAKAR_ADMIN_PASSWORD != '' && secrets.DAKAR_ADMIN_SESSION_SECRET != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5255fd31b606ab251c18980202c5ae0d
+          DAKAR_ADMIN_PASSWORD: ${{ secrets.DAKAR_ADMIN_PASSWORD }}
+          DAKAR_ADMIN_SESSION_SECRET: ${{ secrets.DAKAR_ADMIN_SESSION_SECRET }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          printf '%s' "$DAKAR_ADMIN_PASSWORD" | npx --yes wrangler@4 secret put DAKAR_ADMIN_PASSWORD --config wrangler.production.jsonc
+          printf '%s' "$DAKAR_ADMIN_SESSION_SECRET" | npx --yes wrangler@4 secret put DAKAR_ADMIN_SESSION_SECRET --config wrangler.production.jsonc
+          if [ -n "$OPENAI_API_KEY" ]; then
+            printf '%s' "$OPENAI_API_KEY" | npx --yes wrangler@4 secret put OPENAI_API_KEY --config wrangler.production.jsonc
+          fi
