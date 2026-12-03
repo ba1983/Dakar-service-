@@ -25,3 +25,17 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Build application
         run: bun run build
+      - name: Verify Cloudflare SSR output
+        run: |
+          test -f dist/server/server.js
+          test -d dist/client
+      - name: Upload deployable build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: welowelo-cloudflare-build
+          path: |
+            app/dist/server/server.js
+            app/dist/client/
+            app/wrangler.jsonc
+          if-no-files-found: error
+          retention-days: 7
