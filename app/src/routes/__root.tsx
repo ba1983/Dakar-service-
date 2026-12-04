@@ -14,7 +14,7 @@ function buildHead(meta: AppMeta) {
   const title = meta.og_title || 'WELOWELO | Annuaire local de Dakar'
   const description = meta.og_description || 'Trouvez facilement un professionnel et les services de proximité à Dakar.'
   const favicon = meta.favicon_url || '/favicon.svg'
-  const image = meta.og_image_url || 'https://welowelo.diallolama0.workers.dev/og-dakar-services.png'
+  const image = meta.og_image_url || 'https://welowelo.diallolama0.workers.dev/og-welowelo.png'
   return {
     meta: [
       { charSet: 'utf-8' },
