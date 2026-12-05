@@ -7,10 +7,10 @@ const airportFare = 15000
 
 export const Route = createFileRoute('/mobilite')({
   head: () => ({
-    links: [{ rel: 'canonical', href: 'https://dakar-services.higgsfield.app/mobilite' }],
+    links: [{ rel: 'canonical', href: 'https://welowelo.net/mobilite' }],
     meta: [
-      { title: 'DAKAR SERVICES MOBILITY | Réservez votre trajet' },
-      { name: 'description', content: 'Le projet de mobilité DAKAR SERVICES : courses à Dakar, transferts aéroport, chauffeurs partenaires et tarifs transparents.' },
+      { title: 'WELOWELO MOBILITY | Réservez votre trajet' },
+      { name: 'description', content: 'Le projet de mobilité WELOWELO : courses à Dakar, transferts aéroport, chauffeurs partenaires et tarifs transparents.' },
     ],
   }),
   component: MobilityPage,
@@ -76,7 +76,7 @@ function MobilityPage() {
   return (
     <main className="mobility-page">
       <header className="mobility-header">
-        <Link to="/" className="mobility-brand"><img src="/dakar-services-logo.svg" alt="DAKAR SERVICES" /><span>MOBILITY</span></Link>
+        <Link to="/" className="mobility-brand"><img src="/welowelo-logo.svg" alt="WELOWELO" /><span>MOBILITY</span></Link>
         <nav><a href="#reserver">Réserver</a><a href="#fonctionnement-mob">Fonctionnement</a><a href="#chauffeurs">Chauffeurs</a></nav>
         <a className="mobility-header-cta" href="#reserver">Commander une course</a>
       </header>
@@ -125,7 +125,7 @@ function MobilityPage() {
       </section>
 
       <section className="mobility-commission-policy">
-        <div><span className="mobility-eyebrow">POUR NOS CHAUFFEURS PARTENAIRES</span><h2>Une commission simple et transparente.</h2><p>Au lancement, DAKAR SERVICES prévoit une commission de 3 % sur chaque course terminée. Aucun abonnement obligatoire n'est prévu.</p></div>
+        <div><span className="mobility-eyebrow">POUR NOS CHAUFFEURS PARTENAIRES</span><h2>Une commission simple et transparente.</h2><p>Au lancement, WELOWELO prévoit une commission de 3 % sur chaque course terminée. Aucun abonnement obligatoire n'est prévu.</p></div>
         <div className="mobility-commission-card"><strong>3 %</strong><span>Commission par course terminée</span><p>Le client peut payer en espèces, par Wave ou Orange Money. Pour les paiements en espèces, la commission est inscrite au relevé du chauffeur et doit être reversée.</p><p>Les commissions échues et non réglées pourront entraîner une suspension des nouvelles courses, après notification et possibilité de contestation. Le compte sera réactivé après confirmation du règlement.</p></div>
       </section>
 
@@ -136,12 +136,12 @@ function MobilityPage() {
 
       <section className="mobility-driver" id="chauffeurs">
         <div><span className="mobility-eyebrow">ESPACE CHAUFFEURS</span><h2>Vous conduisez.<br /><em>Nous développons ensemble.</em></h2><p>Rejoignez le réseau de chauffeurs partenaires. Les candidatures seront étudiées avant toute activation.</p></div>
-        <form onSubmit={driverContact} className="mobility-driver-form"><label>Nom complet<input name="name" required minLength={2} maxLength={100} placeholder="Votre nom" /></label><label>Téléphone<input name="phone" required type="tel" maxLength={20} placeholder="77 000 00 00" /></label><label>E-mail (facultatif)<input name="email" type="email" maxLength={160} placeholder="vous@exemple.com" /></label><label>Zone habituelle<input name="area" required maxLength={100} placeholder="Ex. : Pikine, Dakar..." /></label><label>Type de service<select name="serviceType" defaultValue="taxi"><option value="taxi">Taxi</option><option value="chauffeur">Voiture avec chauffeur</option><option value="delivery">Livraison / thiak-thiak</option></select></label><label>Véhicule<input name="car" required maxLength={160} placeholder="Marque, modèle et année" /></label><label className="mobility-honeypot" aria-hidden="true">Ne pas remplir<input name="website" tabIndex={-1} autoComplete="off" /></label><label className="mobility-consent"><input name="consent" type="checkbox" required /> J'accepte que DAKAR SERVICES utilise ces informations pour étudier ma candidature de chauffeur.</label><button type="submit" disabled={applicationState === 'sending'}>{applicationState === 'sending' ? 'Envoi en cours…' : 'Envoyer ma candidature'} <span>↗</span></button>{applicationState === 'sent' && <p className="mobility-form-success" role="status">{notice}</p>}{applicationState === 'error' && <p className="mobility-form-error" role="alert">Impossible d'enregistrer la demande pour le moment. Réessayez plus tard.</p>}<small>Cette première candidature ne demande pas encore de pièce d'identité. Les documents seront transmis plus tard via un espace sécurisé, après mise en place de la vérification.</small></form>
+        <form onSubmit={driverContact} className="mobility-driver-form"><label>Nom complet<input name="name" required minLength={2} maxLength={100} placeholder="Votre nom" /></label><label>Téléphone<input name="phone" required type="tel" maxLength={20} placeholder="77 000 00 00" /></label><label>E-mail (facultatif)<input name="email" type="email" maxLength={160} placeholder="vous@exemple.com" /></label><label>Zone habituelle<input name="area" required maxLength={100} placeholder="Ex. : Pikine, Dakar..." /></label><label>Type de service<select name="serviceType" defaultValue="taxi"><option value="taxi">Taxi</option><option value="chauffeur">Voiture avec chauffeur</option><option value="delivery">Livraison / thiak-thiak</option></select></label><label>Véhicule<input name="car" required maxLength={160} placeholder="Marque, modèle et année" /></label><label className="mobility-honeypot" aria-hidden="true">Ne pas remplir<input name="website" tabIndex={-1} autoComplete="off" /></label><label className="mobility-consent"><input name="consent" type="checkbox" required /> J'accepte que WELOWELO utilise ces informations pour étudier ma candidature de chauffeur.</label><button type="submit" disabled={applicationState === 'sending'}>{applicationState === 'sending' ? 'Envoi en cours…' : 'Envoyer ma candidature'} <span>↗</span></button>{applicationState === 'sent' && <p className="mobility-form-success" role="status">{notice}</p>}{applicationState === 'error' && <p className="mobility-form-error" role="alert">Impossible d'enregistrer la demande pour le moment. Réessayez plus tard.</p>}<small>Cette première candidature ne demande pas encore de pièce d'identité. Les documents seront transmis plus tard via un espace sécurisé, après mise en place de la vérification.</small></form>
       </section>
 
-      <section className="mobility-platform-note"><div><span className="mobility-eyebrow">UNE SEULE PLATEFORME</span><h2>Le site, Android et iPhone.</h2><p>Une même plateforme centrale pour les passagers, les chauffeurs et l'équipe DAKAR SERVICES. Les applications mobiles seront publiées après développement, tests et validation des comptes développeur.</p></div><div className="mobility-platform-badges"><span>◎ Site web</span><span>▶ Android</span><span>● iPhone</span></div></section>
+      <section className="mobility-platform-note"><div><span className="mobility-eyebrow">UNE SEULE PLATEFORME</span><h2>Le site, Android et iPhone.</h2><p>Une même plateforme centrale pour les passagers, les chauffeurs et l'équipe WELOWELO. Les applications mobiles seront publiées après développement, tests et validation des comptes développeur.</p></div><div className="mobility-platform-badges"><span>◎ Site web</span><span>▶ Android</span><span>● iPhone</span></div></section>
 
-      <footer className="mobility-footer"><Link to="/">← Retour à DAKAR SERVICES</Link><span>© {new Date().getFullYear()} DAKAR SERVICES MOBILITY · Dakar, Sénégal</span><a href={`https://wa.me/${WHATSAPP}`}>Contacter l'équipe ↗</a></footer>
+      <footer className="mobility-footer"><Link to="/">← Retour à WELOWELO</Link><span>© {new Date().getFullYear()} WELOWELO MOBILITY · Dakar, Sénégal</span><a href={`https://wa.me/${WHATSAPP}`}>Contacter l'équipe ↗</a></footer>
     </main>
   )
 }

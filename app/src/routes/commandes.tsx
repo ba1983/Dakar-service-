@@ -5,10 +5,10 @@ import { getFoodOrderCatalog, submitFoodCustomerOrder } from '../lib/api/food-cu
 
 export const Route = createFileRoute('/commandes')({
   head: () => ({
-    links: [{ rel: 'canonical', href: 'https://dakar-services.higgsfield.app/commandes' }],
+    links: [{ rel: 'canonical', href: 'https://welowelo.net/commandes' }],
     meta: [
-      { title: 'Commandes de repas & dibiteries | DAKAR SERVICES' },
-      { name: 'description', content: 'Inscrivez votre restaurant ou dibiterie sur DAKAR SERVICES pour préparer la réception de commandes et les paiements marchands Wave ou Orange Money.' },
+      { title: 'Commandes de repas & dibiteries | WELOWELO' },
+      { name: 'description', content: 'Inscrivez votre restaurant ou dibiterie sur WELOWELO pour préparer la réception de commandes et les paiements marchands Wave ou Orange Money.' },
     ],
   }),
   component: FoodOrdersPage,
@@ -85,9 +85,9 @@ function FoodOrdersPage() {
 
   return (
     <main className="food-order-page">
-      <header className="food-order-header"><Link to="/"><img src="/dakar-services-logo.svg" alt="DAKAR SERVICES" /></Link><a href="/professionnel">Espace professionnel ↗</a></header>
+      <header className="food-order-header"><Link to="/"><img src="/welowelo-logo.svg" alt="WELOWELO" /></Link><a href="/professionnel">Espace professionnel ↗</a></header>
       <section className="food-order-hero">
-        <div><span className="food-order-kicker">DAKAR SERVICES · RESTAURANTS & DIBITERIES</span><h1>Vos plats.<br /><em>Plus de clients.</em></h1><p>Inscrivez votre restaurant ou votre dibiterie. Préparez-vous à recevoir des commandes en ligne et des paiements directement sur votre compte marchand, sous réserve de validation par Wave ou Orange Money.</p><a href="#inscription">Inscrire mon établissement <span>↓</span></a></div>
+        <div><span className="food-order-kicker">WELOWELO · RESTAURANTS & DIBITERIES</span><h1>Vos plats.<br /><em>Plus de clients.</em></h1><p>Inscrivez votre restaurant ou votre dibiterie. Préparez-vous à recevoir des commandes en ligne et des paiements directement sur votre compte marchand, sous réserve de validation par Wave ou Orange Money.</p><a href="#inscription">Inscrire mon établissement <span>↓</span></a></div>
         <div className="food-order-visual"><div className="food-order-plate">🍲</div><div className="food-order-float"><b>PARTENAIRES RESTAURANTS</b><strong>Wave · Orange Money</strong><small>Activation après vérification</small></div></div>
       </section>
       <section className="food-customer-order" id="commander"><div className="food-customer-intro"><span className="food-order-kicker">COMMANDE CLIENT</span><h2>Choisissez votre plat.<br/><em>On s’occupe du reste.</em></h2><p>Choisissez un restaurant ou une dibiterie, cochez les articles souhaités et précisez les quantités. Pour le dibi : viande, poulet, foie ou lakass.</p><div className="food-order-promises"><span>01 · Choisissez l’établissement</span><span>02 · Cochez les plats, boissons et quantités souhaités</span><span>03 · Précisez piment et accompagnement</span><span>04 · Envoyez votre demande</span></div></div>
@@ -111,7 +111,7 @@ function FoodOrdersPage() {
           <div className="food-form-grid"><label>Nom du restaurant / dibiterie<input name="businessName" required minLength={2} maxLength={120} placeholder="Ex. : Dibiterie Chez Ali" /></label><label>Nom du responsable<input name="ownerName" required minLength={2} maxLength={100} placeholder="Votre nom complet" /></label><label>Type d'établissement<select name="businessType" defaultValue="restaurant"><option value="restaurant">Restaurant</option><option value="dibiterie">Dibiterie</option><option value="fast_food">Fast-food</option><option value="other">Autre</option></select></label><label>Téléphone de contact<input name="phone" type="tel" required maxLength={20} placeholder="77 000 00 00" /></label><label>E-mail (facultatif)<input name="email" type="email" maxLength={160} placeholder="exemple@email.com" /></label><label>Quartier / commune<input name="area" required maxLength={120} placeholder="Ex. : Pikine, Almadies, Liberté 6" /></label><label>Horaires d'ouverture<input name="hours" maxLength={120} placeholder="Ex. : 11 h – 23 h" /></label><label>Livraison proposée ?<select name="delivery" defaultValue="yes"><option value="yes">Oui</option><option value="no">Non, sur place uniquement</option></select></label></div>
           <label className="food-form-full">Présentez vos plats et spécialités (facultatif)<textarea name="description" maxLength={500} rows={3} placeholder="Ex. : Thiéboudienne, poulet braisé, dibi, grillades…" /></label>
           <fieldset className="food-payment-options"><legend>Quels paiements souhaitez-vous recevoir ?</legend><label><input type="checkbox" name="payment" value="wave" defaultChecked /> Wave</label><label><input type="checkbox" name="payment" value="orange_money" defaultChecked /> Orange Money</label><small>Les comptes marchands et la réception directe des fonds seront vérifiés avant activation.</small><label>Code marchand Wave (facultatif)<input name="waveMerchantCode" maxLength={80} placeholder="Votre identifiant marchand Wave" /></label><label>Code marchand Orange Money (facultatif)<input name="orangeMoneyMerchantCode" maxLength={80} placeholder="Votre identifiant marchand Orange Money" /></label><small>Indiquez uniquement votre identifiant public de paiement, jamais votre code PIN, mot de passe ou code OTP.</small></fieldset>
-          <label className="food-form-consent"><input type="checkbox" name="consent" required /> J'accepte que DAKAR SERVICES utilise ces informations pour étudier mon inscription et me contacter.</label>
+          <label className="food-form-consent"><input type="checkbox" name="consent" required /> J'accepte que WELOWELO utilise ces informations pour étudier mon inscription et me contacter.</label>
           <label className="food-form-honeypot" aria-hidden="true">Ne pas remplir<input name="website" tabIndex={-1} autoComplete="off" /></label>
           <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enregistrement…' : 'Envoyer mon inscription'} <span>↗</span></button>
           {status === 'success' && <p className="food-form-success" role="status">{notice}</p>}
@@ -121,7 +121,7 @@ function FoodOrdersPage() {
       </section>
       <section className="food-order-steps"><span className="food-order-kicker">APRÈS VOTRE INSCRIPTION</span><h2>Les prochaines étapes.</h2><div className="food-order-step-grid"><article><b>01</b><h3>Étude du dossier</h3><p>Notre équipe vérifie les informations et contacte le responsable si nécessaire.</p></article><article><b>02</b><h3>Compte marchand</h3><p>Nous vérifions les comptes Wave ou Orange Money et les possibilités de règlement direct.</p></article><article><b>03</b><h3>Création du menu</h3><p>Les plats, prix, photos et disponibilités seront ajoutés à votre espace partenaire.</p></article><article><b>04</b><h3>Activation</h3><p>Votre établissement sera publié après validation et tests des commandes.</p></article></div></section>
       <p className="food-order-disclaimer">Important : les commandes permettent actuellement d'envoyer une demande au restaurant. Elles ne sont pas confirmées automatiquement. Le restaurant doit vérifier la disponibilité et les frais de livraison. Les paiements en ligne Wave et Orange Money ne sont pas encore activés : aucun paiement ne vous sera demandé sur cette page.</p>
-      <footer className="food-order-footer"><Link to="/">← Retour à DAKAR SERVICES</Link><span>© {new Date().getFullYear()} DAKAR SERVICES · Dakar, Sénégal</span></footer>
+      <footer className="food-order-footer"><Link to="/">← Retour à WELOWELO</Link><span>© {new Date().getFullYear()} WELOWELO · Dakar, Sénégal</span></footer>
     </main>
   )
 }

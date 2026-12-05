@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/devenir-partenaire')({
   head: () => ({ meta: [
-    { title: 'Devenir partenaire | DAKAR SERVICES' },
-    { name: 'description', content: 'Inscrivez votre activité sur DAKAR SERVICES : restaurants, chauffeurs, livreurs, mécaniciens et location de voitures.' },
+    { title: 'Devenir partenaire | WELOWELO' },
+    { name: 'description', content: 'Inscrivez votre activité sur WELOWELO : restaurants, chauffeurs, livreurs, mécaniciens et location de voitures.' },
   ] }),
   component: PartnerHub,
 })
@@ -19,10 +19,10 @@ const offers = [
 
 function PartnerHub() {
   return <main className="partner-hub">
-    <header className="partner-hub-header"><a href="/"><img src="/dakar-services-logo.svg" alt="DAKAR SERVICES" /></a><a href="/annuaire">Voir l’annuaire</a><a href="/professionnel">Espace professionnel ↗</a></header>
-    <section className="partner-hub-hero"><span>DAKAR SERVICES · ESPACE PARTENAIRES</span><h1>Faites grandir<br/><em>votre activité.</em></h1><p>Rejoignez notre annuaire local. Choisissez votre métier pour commencer votre candidature. Chaque demande est examinée avant la publication.</p></section>
+    <header className="partner-hub-header"><a href="/"><img src="/welowelo-logo.svg" alt="WELOWELO" /></a><a href="/annuaire">Voir l’annuaire</a><a href="/professionnel">Espace professionnel ↗</a></header>
+    <section className="partner-hub-hero"><span>WELOWELO · ESPACE PARTENAIRES</span><h1>Faites grandir<br/><em>votre activité.</em></h1><p>Rejoignez notre annuaire local. Choisissez votre métier pour commencer votre candidature. Chaque demande est examinée avant la publication.</p></section>
     <section className="partner-hub-grid" aria-label="Choisir son activité">{offers.map((item, index) => <article className="partner-hub-card" key={item.title}><small>0{index + 1} · PARTENAIRE</small><h2>{item.title}</h2><p>{item.text}</p><span>{item.detail}</span><a href={item.href} target={item.href.startsWith("https:") ? "_blank" : undefined} rel={item.href.startsWith("https:") ? "noreferrer" : undefined}>{item.action} ↗</a></article>)}</section>
     <section className="partner-hub-bottom"><div><h2>Déjà inscrit ?</h2><p>Accédez à votre espace professionnel avec votre référence et le téléphone utilisé lors de l'inscription.</p></div><a href="/professionnel">Ouvrir mon espace ↗</a></section>
-    <footer className="partner-hub-footer"><a href="/">← Retour à l'accueil</a><span>© {new Date().getFullYear()} DAKAR SERVICES · Tout près de vous.</span></footer>
+    <footer className="partner-hub-footer"><a href="/">← Retour à l'accueil</a><span>© {new Date().getFullYear()} WELOWELO · Tout près de vous.</span></footer>
   </main>
 }

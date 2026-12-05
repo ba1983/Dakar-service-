@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/affiliation')({
-  head: () => ({ meta: [{ title: 'Bons plans & offres partenaires | Dakar Services' }, { name: 'description', content: 'Découvrez des offres et services partenaires sélectionnés par Dakar Services.' }] }),
+  head: () => ({ meta: [{ title: 'Bons plans & offres partenaires | WELOWELO' }, { name: 'description', content: 'Découvrez des offres et services partenaires sélectionnés par WELOWELO.' }] }),
   component: AffiliationPage,
 })
 
@@ -15,10 +15,10 @@ const categories = [
 ]
 function AffiliationPage() {
   return <main className="affiliate-page">
-    <header className="affiliate-header"><a href="/"><img src="/dakar-services-logo.svg" alt="Dakar Services" /></a><a href="/">← Retour au site</a></header>
-    <section className="affiliate-hero"><span>DAKAR SERVICES · BONS PLANS</span><h1>Les bonnes offres,<br/><em>au bon endroit.</em></h1><p>Découvrez des services et offres utiles au Sénégal et à l'international. Explorez des services utiles au Sénégal et à l’international. Les programmes affiliés seront activés après validation des inscriptions et des liens de suivi.</p><small>Certains liens pourront être affiliés : Dakar Services peut recevoir une commission, sans coût supplémentaire pour vous.</small></section>
+    <header className="affiliate-header"><a href="/"><img src="/welowelo-logo.svg" alt="WELOWELO" /></a><a href="/">← Retour au site</a></header>
+    <section className="affiliate-hero"><span>WELOWELO · BONS PLANS</span><h1>Les bonnes offres,<br/><em>au bon endroit.</em></h1><p>Découvrez des services et offres utiles au Sénégal et à l'international. Explorez des services utiles au Sénégal et à l’international. Les programmes affiliés seront activés après validation des inscriptions et des liens de suivi.</p><small>Certains liens pourront être affiliés : WELOWELO peut recevoir une commission, sans coût supplémentaire pour vous.</small></section>
     <section className="affiliate-grid">{categories.map((o) => <article className="affiliate-card" key={o.title}><span className="affiliate-icon">{o.icon}</span><h2>{o.title}</h2><p>{o.text}</p><div className="affiliate-programs"><strong>Explorer les services</strong>{o.programs.map(p => <a key={p.name} href={p.url} target={p.url.startsWith('http') ? '_blank' : undefined} rel={p.url.startsWith('http') ? 'noopener noreferrer' : undefined}>{p.name} ↗</a>)}</div><small>Liens directs — affiliation à activer et confirmer avant toute commission</small></article>)}</section>
-    <section className="affiliate-bottom"><div><h2>Vous êtes une entreprise ?</h2><p>Proposez une offre, un partenariat ou une promotion à la communauté Dakar Services.</p></div><a href="/devenir-partenaire">Proposer un partenariat ↗</a></section>
-    <footer className="affiliate-footer"><a href="/">Dakar Services</a><span>Transparence · Sélection · Utilité</span><a href="/devenir-partenaire">Contact partenaires</a></footer>
+    <section className="affiliate-bottom"><div><h2>Vous êtes une entreprise ?</h2><p>Proposez une offre, un partenariat ou une promotion à la communauté WELOWELO.</p></div><a href="/devenir-partenaire">Proposer un partenariat ↗</a></section>
+    <footer className="affiliate-footer"><a href="/">WELOWELO</a><span>Transparence · Sélection · Utilité</span><a href="/devenir-partenaire">Contact partenaires</a></footer>
   </main>
 }
