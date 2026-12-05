@@ -14,7 +14,7 @@ function buildHead(meta: AppMeta) {
   const title = meta.og_title || 'WELOWELO | Annuaire local de Dakar'
   const description = meta.og_description || 'Trouvez facilement un professionnel et les services de proximité à Dakar.'
   const favicon = meta.favicon_url || '/favicon.svg'
-  const image = meta.og_image_url || 'https://welowelo.diallolama0.workers.dev/og-welowelo.png'
+  const image = meta.og_image_url || 'https://welowelo.net/og-welowelo.png'
   return {
     meta: [
       { charSet: 'utf-8' },
@@ -33,22 +33,22 @@ function buildHead(meta: AppMeta) {
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:image', content: image },
-      { property: 'og:url', content: 'https://welowelo.diallolama0.workers.dev/' },
+      { property: 'og:url', content: 'https://welowelo.net/' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: title },
       { name: 'twitter:description', content: description },
       { name: 'twitter:image', content: image },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }, { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }, { rel: 'icon', href: favicon, type: 'image/svg+xml' }, { rel: 'icon', href: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' }, { rel: 'icon', href: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' }, { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }, { rel: 'manifest', href: '/site.webmanifest' }, { rel: 'canonical', href: 'https://welowelo.diallolama0.workers.dev/' }],
+    links: [{ rel: 'stylesheet', href: appCss }, { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }, { rel: 'icon', href: favicon, type: 'image/svg+xml' }, { rel: 'icon', href: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' }, { rel: 'icon', href: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' }, { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }, { rel: 'manifest', href: '/site.webmanifest' }, { rel: 'canonical', href: 'https://welowelo.net/' }],
   }
 }
 
 function NotFound() {
-  return <main className="not-found"><span className="brand-mark">D<span>.</span></span><h1>Cette page n’existe pas.</h1><p>Revenez à l’annuaire WELOWELO.</p><Link to="/">Retour à l’accueil ↗</Link></main>
+  return <main className="not-found"><span className="brand-mark">W<span>.</span></span><h1>Cette page n’existe pas.</h1><p>Revenez à l’annuaire WELOWELO.</p><Link to="/">Retour à l’accueil ↗</Link></main>
 }
 
 function ErrorPage({ reset }: { error: unknown; reset: () => void }) {
-  return <main className="not-found"><span className="brand-mark">D<span>.</span></span><h1>Un petit problème est survenu.</h1><p>Veuillez réessayer dans un instant.</p><button onClick={reset}>Réessayer ↻</button></main>
+  return <main className="not-found"><span className="brand-mark">W<span>.</span></span><h1>Un petit problème est survenu.</h1><p>Veuillez réessayer dans un instant.</p><button onClick={reset}>Réessayer ↻</button></main>
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

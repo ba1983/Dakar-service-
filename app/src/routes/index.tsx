@@ -5,13 +5,13 @@ import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({
   head: () => ({
-    links: [{ rel: 'canonical', href: 'https://welowelo.diallolama0.workers.dev/' }],
+    links: [{ rel: 'canonical', href: 'https://welowelo.net/' }],
     meta: [
       { title: 'WELOWELO | Trouvez un professionnel à Dakar' },
       { name: 'description', content: 'Trouvez des services à Dakar : mobilité, livraison, restaurants, immobilier, voyages, commerces et professionnels de proximité. Une plateforme simple, pensée pour le Sénégal.' },
       { property: 'og:title', content: 'WELOWELO | Les bons services, près de vous' },
       { property: 'og:description', content: 'L’annuaire local pour trouver et faire connaître les services de proximité à Dakar.' },
-      { property: 'og:url', content: 'https://welowelo.diallolama0.workers.dev/' },
+      { property: 'og:url', content: 'https://welowelo.net/' },
     ],
   }),
   component: HomePage,
@@ -142,7 +142,7 @@ function HomePage() {
       <section className="hero" id="accueil">
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" /> LA PLATEFORME MULTISERVICES DE DAKAR</div>
-          <h1>DAKAR <em>SERVICES</em><br />Tout en un endroit.</h1>
+          <h1>WELOWELO<br /><em>Tout en un endroit.</em></h1>
           <p className="hero-intro">Transport, livraison, services, commerces, annonces et opportunités : explorez Dakar depuis une seule plateforme, pensée pour votre téléphone.</p>
           <form className="search-panel" onSubmit={searchServices}>
             <label htmlFor="service-search">De quel service avez-vous besoin ?</label>
@@ -157,7 +157,7 @@ function HomePage() {
         <div className="hero-art" aria-label="Illustration graphique aux couleurs de Dakar.">
           <img className="hero-art-base" src="/images/dakar-coast.jpg" alt="Vue de la côte et de la ville de Dakar" />
         </div>
-        <div className="art-note hero-art-note"><span className="note-icon" aria-hidden="true" /><span><b>DAKAR, ENSEMBLE.</b><small>Vos services, en un seul endroit</small></span></div>
+        <div className="art-note hero-art-note"><span className="note-icon" aria-hidden="true" /><span><b>WELOWELO, ENSEMBLE.</b><small>Vos services, en un seul endroit</small></span></div>
         <div className="hero-bottom"><span>01 / 03</span><span className="hero-line" /><span>PROXIMITÉ · CONFIANCE · SIMPLICITÉ</span></div>
       </section>
 
