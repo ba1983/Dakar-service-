@@ -144,8 +144,8 @@ export const processVoiceMessage = createServerFn({ method: 'POST' })
         }),
       })
       if (!tts.ok) { console.error('[dakar-assistant] Gemini TTS error', tts.status); throw new Error('La réponse écrite est prête, mais la voix Gemini est temporairement indisponible.') }
-      const ttsData = await tts.json() as { steps?: Array<{ content?: Array<{ type?: string; data?: string }> }> }
-      const audioBase64 = ttsData.steps?.flatMap((step) => step.content || []).filter((part) => part.type === 'audio' && part.data).at(-1)?.data
+      const ttsData = await tts.json() as { steps?: Array<{ type?: string; content?: Array<{ type?: string; data?: string }> }> }
+      const audioBase64 = ttsData.steps?.filter((step) => step.type === 'model_output').flatMap((step) => step.content || []).filter((part) => part.type === 'audio' && part.data).at(-1)?.data
       if (!audioBase64) throw new Error('Gemini n’a pas produit de son. Réessayez.')
       // Unary Gemini TTS Interactions responses contain a complete WAV file (RIFF header included).
       return { configured: true as const, transcript: '(Message vocal traité directement par Gemini)', answer, audioBase64, audioMimeType: 'audio/wav' }
