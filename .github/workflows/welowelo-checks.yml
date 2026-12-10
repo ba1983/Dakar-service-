@@ -2,7 +2,7 @@ name: WELOWELO quality checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, cloudflare-deploy]
     paths:
       - "app/**"
       - ".github/workflows/welowelo-checks.yml"
