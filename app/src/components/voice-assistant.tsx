@@ -18,7 +18,7 @@ export function VoiceAssistant() {
     const message = draft.trim()
     if (!message || busy) return
     setDraft(''); setMessages((items) => [...items, { role: 'user', content: message }])
-    setBusy(true); setStatus('DAKAR SERVICES prépare une réponse…')
+    setBusy(true); setStatus('WELOWELO prépare une réponse…')
     try {
       const result = await processAssistantMessage({ data: { message, history: messages.slice(-8) } })
       if (!result.configured) { setStatus(result.message); return }
@@ -72,13 +72,13 @@ export function VoiceAssistant() {
   }
 
   return <div className="ds-voice-widget">
-    {open && <section className="ds-voice-panel" aria-label="Assistant DAKAR SERVICES">
-      <header><div><strong>Assistant DAKAR SERVICES</strong><small>Français · Wolof · Pulaar · Anglais</small></div><button type="button" onClick={() => setOpen(false)} aria-label="Fermer">×</button></header>
+    {open && <section className="ds-voice-panel" aria-label="Assistant WELOWELO">
+      <header><div><strong>Assistant WELOWELO</strong><small>Français · Wolof · Pulaar · Anglais</small></div><button type="button" onClick={() => setOpen(false)} aria-label="Fermer">×</button></header>
       {mode === 'choice' && <div className="ds-assistant-mode-choice"><p>Comment souhaitez-vous communiquer ?</p><button type="button" onClick={() => setMode('voice')}>🎤 Parler</button><button type="button" onClick={() => setMode('text')}>💬 Écrire</button></div>}
       {mode !== 'choice' && <div className="ds-assistant-mode-switch"><button type="button" onClick={() => setMode('voice')} aria-pressed={mode === 'voice'}>🎤 Parler</button><button type="button" onClick={() => setMode('text')} aria-pressed={mode === 'text'}>💬 Écrire</button><button type="button" onClick={() => setMode('choice')}>Retour</button></div>}
       {mode !== 'choice' && <div className="ds-assistant-chat" aria-live="polite">
-        {messages.length === 0 && <p className="ds-voice-status">Bonjour ! Je peux vous aider à trouver un service ou à proposer votre activité sur DAKAR SERVICES.</p>}
-        {messages.map((message, index) => <div className={`ds-voice-message ${message.role === 'assistant' ? 'ds-voice-answer' : ''}`} key={`${index}-${message.role}`}><small>{message.role === 'user' ? 'Vous' : 'DAKAR SERVICES'}</small><p>{message.content}</p></div>)}
+        {messages.length === 0 && <p className="ds-voice-status">Bonjour ! Je peux vous aider à trouver un service ou à proposer votre activité sur WELOWELO.</p>}
+        {messages.map((message, index) => <div className={`ds-voice-message ${message.role === 'assistant' ? 'ds-voice-answer' : ''}`} key={`${index}-${message.role}`}><small>{message.role === 'user' ? 'Vous' : 'WELOWELO'}</small><p>{message.content}</p></div>)}
       </div>}
       {mode !== 'choice' && <p className="ds-voice-status" aria-live="polite">{status}</p>}
       {mode === 'text' && <form className="ds-assistant-compose" onSubmit={(event) => { event.preventDefault(); void sendMessage() }}>
@@ -88,6 +88,6 @@ export function VoiceAssistant() {
       {mode === 'voice' && <button className="ds-voice-record" type="button" disabled={busy} onClick={recording ? stopRecording : startRecording}>{busy ? 'Patientez…' : recording ? '⏹ Terminer l’enregistrement' : '🎙 Appuyez pour parler'}</button>}
       {mode !== 'choice' && <small className="ds-voice-privacy">Le micro ne s’active qu’après votre clic. Ne partagez jamais vos mots de passe ni codes secrets.</small>}
     </section>}
-    <button className="ds-voice-launch" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}>✦ <span>Assistant DAKAR SERVICES</span></button>
+    <button className="ds-voice-launch" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}>✦ <span>Assistant WELOWELO</span></button>
   </div>
 }
