@@ -2,7 +2,7 @@
   "id": "/",
   "name": "WELOWELO",
   "short_name": "WELOWELO",
-  "description": "Trouvez des services, des professionnels, des restaurants et des solutions de mobilité avec WELOWELO.",
+  "description": "Trouvez des services, des professionnels, des restaurants et des solutions de mobilité au Sénégal.",
   "lang": "fr-SN",
   "start_url": "/",
   "scope": "/",
@@ -12,8 +12,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait-primary",
-  "background_color": "#17191c",
-  "theme_color": "#17191c",
+  "background_color": "#101b2a",
+  "theme_color": "#f4e45b",
   "categories": [
     "travel",
     "business",
