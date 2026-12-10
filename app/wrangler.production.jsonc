@@ -31,5 +31,11 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "routes": [
+    {
+      "pattern": "www.welowelo.net",
+      "custom_domain": true
+    }
+  ]
 }
