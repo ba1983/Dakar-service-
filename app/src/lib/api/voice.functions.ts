@@ -134,17 +134,21 @@ export const processVoiceMessage = createServerFn({ method: 'POST' })
       const audioData = await audioResponse.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> }
       const answer = audioData.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim()
       if (!answer) throw new Error('Je n’ai pas compris le message vocal. Réessayez.')
-      const tts = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent', {
+      const tts = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': service.geminiKey }, signal: AbortSignal.timeout(30_000),
-        body: JSON.stringify({ contents: [{ parts: [{ text: answer }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } } } }),
+        body: JSON.stringify({
+          model: 'gemini-3.8-flash-lite-tts',
+          input: [{ type: 'user_input', content: [{ type: 'text', text: answer }] }],
+          response_format: { type: 'audio' },
+          generation_config: { speech_config: [{ voice: 'Kore' }] },
+        }),
       })
       if (!tts.ok) { console.error('[dakar-assistant] Gemini TTS error', tts.status); throw new Error('La réponse écrite est prête, mais la voix Gemini est temporairement indisponible.') }
-      const ttsData = await tts.json() as { candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> } }> }
-      const pcm = ttsData.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData?.data
-      if (!pcm) throw new Error('Gemini n’a pas produit de son. Réessayez.')
-      // Gemini 3.8 TTS unary responses already contain a complete WAV file (RIFF header included).
-      // Return it unchanged; wrapping it in another WAV header corrupts playback.
-      return { configured: true as const, transcript: '(Message vocal traité directement par Gemini)', answer, audioBase64: pcm, audioMimeType: 'audio/wav' }
+      const ttsData = await tts.json() as { steps?: Array<{ content?: Array<{ type?: string; data?: string }> }> }
+      const audioBase64 = ttsData.steps?.flatMap((step) => step.content || []).filter((part) => part.type === 'audio' && part.data).at(-1)?.data
+      if (!audioBase64) throw new Error('Gemini n’a pas produit de son. Réessayez.')
+      // Unary Gemini TTS Interactions responses contain a complete WAV file (RIFF header included).
+      return { configured: true as const, transcript: '(Message vocal traité directement par Gemini)', answer, audioBase64, audioMimeType: 'audio/wav' }
     }
     if (!service.openAIKey) throw new Error('Aucun fournisseur vocal n’est configuré.')
     const binary = atob(data.audioBase64); const bytes = new Uint8Array(binary.length)
