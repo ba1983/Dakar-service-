@@ -36,10 +36,6 @@
     {
       "pattern": "welowelo.net",
       "custom_domain": true
-    },
-    {
-      "pattern": "www.welowelo.net",
-      "custom_domain": true
     }
   ]
 }
