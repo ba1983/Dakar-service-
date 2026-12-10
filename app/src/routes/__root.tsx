@@ -48,7 +48,7 @@ function NotFound() {
 }
 
 function ErrorPage({ reset }: { error: unknown; reset: () => void }) {
-  return <main className="not-found"><span className="brand-mark">D<span>.</span></span><h1>Un petit problème est survenu.</h1><p>Veuillez réessayer dans un instant.</p><button onClick={reset}>Réessayer ↻</button></main>
+  return <main className="not-found"><span className="brand-mark">W<span>.</span></span><h1>Un petit problème est survenu.</h1><p>Veuillez réessayer dans un instant.</p><button onClick={reset}>Réessayer ↻</button></main>
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
