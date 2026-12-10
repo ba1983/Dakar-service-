@@ -1,6 +1,9 @@
 name: WELOWELO Cloudflare deployment
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - cloudflare-deploy
 permissions:
   contents: read
 jobs:
