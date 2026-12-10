@@ -3,7 +3,9 @@
   "name": "welowelo",
   "main": "./dist/server/server.js",
   "compatibility_date": "2025-05-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "workers_dev": true,
   "assets": {
     "directory": "./dist/client",
@@ -29,5 +31,15 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "routes": [
+    {
+      "pattern": "welowelo.net",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.welowelo.net",
+      "custom_domain": true
+    }
+  ]
 }
