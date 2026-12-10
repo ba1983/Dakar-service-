@@ -142,13 +142,9 @@ export const processVoiceMessage = createServerFn({ method: 'POST' })
       const ttsData = await tts.json() as { candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> } }> }
       const pcm = ttsData.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData?.data
       if (!pcm) throw new Error('Gemini n’a pas produit de son. Réessayez.')
-      const raw = Uint8Array.from(atob(pcm), (c) => c.charCodeAt(0))
-      const sampleRate = 24000, channels = 1, bits = 16
-      const wav = new Uint8Array(44 + raw.length); const view = new DataView(wav.buffer)
-      const write = (offset: number, value: string) => { for (let i=0;i<value.length;i++) wav[offset+i]=value.charCodeAt(i) }
-      write(0,'RIFF'); view.setUint32(4,36+raw.length,true); write(8,'WAVE'); write(12,'fmt '); view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,channels,true); view.setUint32(24,sampleRate,true); view.setUint32(28,sampleRate*channels*bits/8,true); view.setUint16(32,channels*bits/8,true); view.setUint16(34,bits,true); write(36,'data'); view.setUint32(40,raw.length,true); wav.set(raw,44)
-      let encoded=''; for(let i=0;i<wav.length;i+=0x8000) encoded+=String.fromCharCode(...wav.subarray(i,i+0x8000))
-      return { configured: true as const, transcript: '(Message vocal traité directement par Gemini)', answer, audioBase64: btoa(encoded), audioMimeType: 'audio/wav' }
+      // Gemini 3.8 TTS unary responses already contain a complete WAV file (RIFF header included).
+      // Return it unchanged; wrapping it in another WAV header corrupts playback.
+      return { configured: true as const, transcript: '(Message vocal traité directement par Gemini)', answer, audioBase64: pcm, audioMimeType: 'audio/wav' }
     }
     if (!service.openAIKey) throw new Error('Aucun fournisseur vocal n’est configuré.')
     const binary = atob(data.audioBase64); const bytes = new Uint8Array(binary.length)
